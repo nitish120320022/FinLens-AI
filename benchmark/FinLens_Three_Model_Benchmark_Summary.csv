@@ -1,0 +1,4 @@
+model,cases,category_accuracy,category_macro_f1,severity_accuracy,severity_macro_f1,is_sufficient_accuracy,strict_json_count,schema_invariant_valid_count,source_verbatim_evidence_count,inference_failures
+Base,80,0.775,0.722699721420949,0.8,0.7729472908044337,0.9875,80,80,79,0
+FinLens v1,80,0.8125,0.7909541847041848,0.7875,0.7636355275494607,1.0,80,80,80,0
+FinLens v2,80,0.8375,0.820713385902173,0.8375,0.8269876555273272,1.0,80,78,80,0

@@ -1,0 +1,7 @@
+comparison,metric,A_only_correct,B_only_correct,exact_p_two_sided
+Base vs FinLens v1,category correctness,4,7,0.548828125
+Base vs FinLens v1,severity correctness,10,9,1.0
+Base vs FinLens v2,category correctness,4,9,0.266845703125
+Base vs FinLens v2,severity correctness,3,6,0.5078125
+FinLens v1 vs FinLens v2,category correctness,5,7,0.7744140625
+FinLens v1 vs FinLens v2,severity correctness,5,9,0.4239501953125
