@@ -1,84 +1,95 @@
 # FinLens AI v2 — Training Documentation
 
-## 1. Experiment Overview
+## Experiment Overview
 
-FinLens AI v2 uses supervised fine-tuning with Low-Rank Adaptation (LoRA) to specialize Qwen3.5-4B for structured financial risk identification.
+FinLens AI v2 is a LoRA-adapted financial risk intelligence model based on Qwen3.5-4B.
 
-**Training status:** In progress.
-
-## 2. Base Model
-
-- Model: Qwen/Qwen3.5-4B
-- Adaptation: LoRA
 - Training method: Supervised Fine-Tuning (SFT)
+- Adaptation: LoRA
+- Training platform: Adaption
+- Dataset: FinLens_Financial_Risk_v2_FINAL (augmented)
 
-## 3. Dataset Configuration
+## Experiment Identifiers
+
+| Field | Value |
+|---|---|
+| Fine-tuning job ID | 64e36d8a-0073-4eae-8e87-895a4fe395b3 |
+| Training experiment ID | fbd05ef2-d27b-408e-8117-96bb6c4900f4 |
+| Base model | Qwen/Qwen3.5-4B |
+| Training method | SFT |
+| Training type | LoRA |
+
+## Dataset Configuration
 
 | Parameter | Value |
 |---|---:|
-| Initial curated dataset | 1,112 examples |
+| Initial curated dataset | 1,112 |
 | Same-domain augmentation | 9,444 |
 | Other-domain augmentation | 9,444 |
-| Configured target total | 20,000 examples |
+| Augmented dataset | 20,000 |
 
-The configured target is based on the initial dataset and selected augmentation counts. The actual processed training size will be confirmed after the experiment.
-
-## 4. Hyperparameter Configuration
+## Actual Hyperparameters
 
 | Parameter | Value |
 |---|---|
-| Epochs | 1 |
-| Batch size | Maximum supported |
-| Learning rate | 0.00001 |
-| LoRA rank | 16 |
-| LoRA alpha | 32 |
+| Epochs | 3 |
+| Batch size | Maximum |
+| Learning rate | 0.0002 |
+| LoRA rank | 32 |
+| LoRA alpha | 64 |
 | LoRA dropout | 0 |
 | Scheduler | Cosine |
-| Minimum learning-rate ratio | 0.1 |
+| Scheduler cycles | 0.5 |
+| Minimum LR ratio | 0.1 |
 | Warmup ratio | 0.05 |
+| Weight decay | 0.01 |
 | Gradient clipping | 1.0 |
-| Weight decay | 0 |
 | Evaluation runs | 5 |
 | Train on inputs | False |
 
-## 5. Training Objectives
+## Training Completion
 
-The experiment aims to improve:
+- Training status: Success
+- Completed epochs: 3
+- Optimization steps: 564
+- NaN loss batches: 0
+- Export: LoRA adapter
 
-1. Financial risk classification.
-2. Risk severity assessment.
-3. Evidence-grounded explanations.
-4. Structured JSON generation.
-5. Handling of insufficient evidence.
-6. Generalization across financial text.
+## Evaluation Loss
 
-## 6. Evaluation Plan
+| Step | Evaluation loss |
+|---:|---:|
+| 116 | 0.80916 |
+| 228 | 0.79818 |
+| 340 | 0.79647 |
+| 452 | 0.80705 |
+| 564 | 0.80542 |
 
-The adapted model will be compared against the original base model using an independent held-out benchmark.
+The lowest recorded evaluation loss was 0.79647 at step 340. The final evaluation loss was 0.80542.
 
-Planned metrics:
+## Platform Win-Rate Observation
 
-- Macro-F1
-- Per-category precision and recall
-- Severity classification performance
-- Evidence extraction accuracy
-- JSON validity
-- Insufficient-evidence handling
+The Adaption dashboard displayed a training win-rate chart with a base score of 53 and adapted score of 47.
 
-## 7. Reproducibility Record
+This platform metric does not establish performance on an independent financial risk benchmark. Independent evaluation is required.
 
-The following will be added after training:
+## Model Artifact
 
-- Adaption experiment identifier
-- Actual training dataset size
-- Training duration
-- Final training and evaluation loss
-- Checkpoint details
-- Benchmark results
-- Model artifact information
+The exported checkpoint contains:
 
-## 8. Results
+- adapter_model.safetensors
+- adapter_config.json
+- config.json
+- tokenizer and processor configuration
+- chat template
+- trainer state
 
-**Pending completion of the v2 experiment.**
+The artifact is a LoRA adapter and requires its compatible base model.
 
-No performance improvement is claimed until the experiment and independent evaluation have been verified.
+## Next Steps
+
+- Verify adapter loading against the canonical Qwen base model.
+- Run the independent 80-example benchmark.
+- Compare base, FinLens v1 and FinLens v2.
+- Document actual metrics and error analysis.
+- Publish verified model artifacts on Hugging Face and Kaggle.
